@@ -1,0 +1,108 @@
+<!-- Skills -->
+<section class="section skills" id="competences">
+  <div class="shell">
+    <header class="section-head">
+      <h2>{{ i18n.t(ui.skills.title) }}</h2>
+      <p>{{ i18n.t(ui.skills.lead) }}</p>
+    </header>
+
+    <dl class="skill-table">
+      @for (g of skills; track $index) {
+        <div class="skill-row">
+          <dt>{{ i18n.t(g.title) }}</dt>
+          <dd>
+            @for (s of g.items; track s) {
+              <span class="chip">{{ s }}</span>
+            }
+          </dd>
+        </div>
+      }
+    </dl>
+
+    <div class="extras">
+      <div class="extra">
+        <h3>{{ i18n.t(ui.skills.certificates) }}</h3>
+        <ul class="certs">
+          @for (c of certificates; track $index) {
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14 -1.5 8 5-3 5 3-1.5-8"/></svg>
+              <span>
+                <strong>{{ i18n.t(c.name) }}</strong>
+                <small>{{ c.issuer }}</small>
+              </span>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="extra">
+        <h3>{{ i18n.t(ui.skills.languages) }}</h3>
+        <ul class="langs">
+          @for (l of languages; track $index) {
+            <li>
+              <div class="lang-head">
+                <strong>{{ i18n.t(l.name) }}</strong>
+                <span>{{ i18n.t(l.level) }}</span>
+              </div>
+              <div class="bar" role="presentation"><span [style.width.%]="l.value"></span></div>
+            </li>
+          }
+        </ul>
+
+        <h3 class="soft-title">{{ i18n.t(ui.skills.soft) }}</h3>
+        <p class="soft">
+          @for (s of soft; track $index) {
+            <span class="chip chip-soft">{{ i18n.t(s) }}</span>
+          }
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="shell contact-inner">
+    <div>
+      <h2>{{ i18n.t(ui.contact.title) }}</h2>
+      <p class="contact-lead">{{ i18n.t(ui.contact.lead) }}</p>
+      <div class="contact-actions">
+        <a class="btn btn-light" [href]="'mailto:' + profile.email">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          {{ i18n.t(ui.contact.write) }}
+        </a>
+        <button type="button" class="btn btn-outline-light" (click)="copyEmail()">
+          {{ copied() ? i18n.t(ui.contact.copied) : i18n.t(ui.contact.copy) }}
+        </button>
+      </div>
+    </div>
+
+    <ul class="contact-list">
+      <li>
+        <span class="c-label">E-mail</span>
+        <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+      </li>
+      <li>
+        <span class="c-label">{{ i18n.isFr() ? 'Téléphone' : 'Phone' }}</span>
+        <a href="tel:+21644178000">{{ profile.phone }}</a>
+      </li>
+      <li>
+        <span class="c-label">LinkedIn</span>
+        <a [href]="profile.linkedin" target="_blank" rel="noopener noreferrer">alaa-chaabouni</a>
+      </li>
+      <li>
+        <span class="c-label">GitHub</span>
+        <a [href]="profile.github" target="_blank" rel="noopener noreferrer">{{ profile.githubHandle }}</a>
+      </li>
+      <li>
+        <span class="c-label">{{ i18n.isFr() ? 'Ville' : 'City' }}</span>
+        <span>{{ profile.city }}</span>
+      </li>
+    </ul>
+  </div>
+
+  <footer class="shell footer">
+    <span>© {{ year }} Ala Chaabouni</span>
+    <span>{{ i18n.t(ui.footer.built) }}</span>
+  </footer>
+</section>

@@ -1,0 +1,200 @@
+/* ---------- Timeline ---------- */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  position: relative;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  right: 22px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 14px);
+}
+
+.step {
+  position: relative;
+}
+
+.step-num {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.is-current .step-num {
+  background: var(--olive);
+  border-color: var(--olive);
+  color: var(--paper);
+  box-shadow: 0 0 0 6px var(--olive-soft);
+}
+
+.step-body {
+  margin-top: 1.25rem;
+  padding-right: 0.5rem;
+}
+
+.step-years {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 1.6rem;
+  font-weight: 600;
+  color: var(--sea);
+  font-size: 0.95rem;
+}
+
+.now {
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--saffron-soft);
+  color: #8a5a10;
+  font-size: 0.8rem;
+}
+
+.step h3 {
+  margin-top: 0.4rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.step-school {
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+/* ---------- Experience ---------- */
+.experience {
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+}
+
+.jobs {
+  display: grid;
+  gap: 0;
+}
+
+.job {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 2rem;
+  padding-block: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.job:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.job-company {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--step-3);
+  line-height: 1;
+  margin-bottom: 0.6rem;
+}
+
+.job-meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.job-main h3 {
+  font-size: var(--step-1);
+  font-weight: 700;
+}
+
+.job-summary {
+  margin-top: 0.6rem;
+  max-width: 66ch;
+  color: var(--ink-2);
+}
+
+.job-result {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--olive);
+  background: var(--olive-soft);
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  font-weight: 600;
+  max-width: 66ch;
+}
+
+.job-result .icon {
+  color: var(--olive);
+  margin-top: 2px;
+}
+
+.job-stack {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+@media (max-width: 900px) {
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .timeline::before {
+    top: 22px;
+    bottom: 22px;
+    left: 22px;
+    right: auto;
+    width: 2px;
+    height: auto;
+    background: repeating-linear-gradient(180deg, var(--line) 0 8px, transparent 8px 14px);
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 1.25rem;
+    padding-bottom: 1.75rem;
+  }
+
+  .step-body {
+    margin-top: 0.4rem;
+  }
+
+  .job {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .job-side {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+  }
+
+  .job-company {
+    margin: 0 0.5rem 0 0;
+  }
+}

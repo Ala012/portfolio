@@ -1,0 +1,40 @@
+<header class="nav" [class.is-scrolled]="scrolled()" [class.is-open]="open()">
+  <div class="nav-inner shell">
+    <a href="#/" class="brand" (click)="home($event)" aria-label="Ala Chaabouni, accueil">
+      <span class="brand-mark" aria-hidden="true">ac</span>
+      <span class="brand-name">Ala Chaabouni</span>
+    </a>
+
+    <nav class="links" id="main-nav" [attr.aria-label]="i18n.isFr() ? 'Navigation principale' : 'Main navigation'">
+      @for (link of links; track link.id) {
+        <a [href]="'#/'" (click)="go(link.id, $event)">{{ i18n.t(link.label) }}</a>
+      }
+    </nav>
+
+    <div class="actions">
+      <button
+        type="button"
+        class="lang"
+        (click)="i18n.toggle()"
+        [attr.aria-label]="i18n.isFr() ? 'Switch to English' : 'Passer en français'">
+        <span [class.on]="i18n.isFr()">FR</span>
+        <span [class.on]="!i18n.isFr()">EN</span>
+      </button>
+
+      <a class="btn btn-primary cv" [href]="profile.cv" download="Ala_Chaabouni_CV.pdf">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        <span>{{ i18n.t(ui.cv) }}</span>
+      </a>
+
+      <button
+        type="button"
+        class="burger"
+        (click)="open.set(!open())"
+        aria-controls="main-nav"
+        [attr.aria-expanded]="open()"
+        [attr.aria-label]="i18n.isFr() ? 'Ouvrir le menu' : 'Open menu'">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>

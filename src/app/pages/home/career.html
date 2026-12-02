@@ -1,0 +1,64 @@
+<!-- Education: a real sequence, so numbered steps -->
+<section class="section" id="parcours">
+  <div class="shell">
+    <header class="section-head">
+      <h2>{{ i18n.t(ui.journey.title) }}</h2>
+      <p>{{ i18n.t(ui.journey.lead) }}</p>
+    </header>
+
+    <ol class="timeline">
+      @for (e of education; track $index) {
+        <li class="step" [class.is-current]="e.current">
+          <span class="step-num" aria-hidden="true">{{ $index + 1 }}</span>
+          <div class="step-body">
+            <p class="step-years">
+              @if (e.years) {
+                {{ e.years }}
+              }
+              @if (e.current) {
+                <span class="now">{{ i18n.t(ui.journey.current) }}</span>
+              }
+            </p>
+            <h3>{{ i18n.t(e.title) }}</h3>
+            <p class="step-school">{{ i18n.t(e.school) }}</p>
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- Experience -->
+<section class="section experience" id="experience">
+  <div class="shell">
+    <header class="section-head">
+      <h2>{{ i18n.t(ui.experience.title) }}</h2>
+      <p>{{ i18n.t(ui.experience.lead) }}</p>
+    </header>
+
+    <div class="jobs">
+      @for (x of experiences; track x.company) {
+        <article class="job">
+          <div class="job-side">
+            <p class="job-company">{{ x.company }}</p>
+            <p class="job-meta">{{ x.period }}</p>
+            <p class="job-meta">{{ x.city }}</p>
+          </div>
+          <div class="job-main">
+            <h3>{{ i18n.t(x.role) }}</h3>
+            <p class="job-summary">{{ i18n.t(x.summary) }}</p>
+            <p class="job-result">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+              {{ i18n.t(x.result) }}
+            </p>
+            <ul class="job-stack" aria-label="Technologies">
+              @for (s of x.stack; track s) {
+                <li class="tag">{{ s }}</li>
+              }
+            </ul>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

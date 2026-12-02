@@ -1,0 +1,121 @@
+@if (study(); as s) {
+  <main id="main" class="page" [class.is-phone]="s.device === 'phone'">
+    <section class="intro">
+      <div class="shell">
+        <a href="#/" class="back" (click)="back($event)">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          {{ i18n.t(ui.back) }}
+        </a>
+
+        <div class="intro-grid">
+          <div>
+            <p class="kind">{{ i18n.t(s.kind) }}</p>
+            <h1>{{ s.name }}</h1>
+            <p class="tagline">{{ i18n.t(s.tagline) }}</p>
+            @if (s.repo) {
+              <a class="btn btn-primary repo-btn" [href]="s.repo" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+                GitHub
+              </a>
+            }
+          </div>
+          <div class="hero-shot">
+            @if (s.device === 'phone') {
+              <img [src]="s.shots[1].src" [alt]="i18n.t(s.shots[1].caption)" />
+            } @else {
+              <div class="browser">
+                <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                <img [src]="s.cover" [alt]="s.name" />
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell details">
+        <div class="block">
+          <h2>{{ i18n.t(ui.context) }}</h2>
+          <p class="context">{{ i18n.t(s.context) }}</p>
+
+          <h2 class="mt">{{ i18n.t(ui.features) }}</h2>
+          <ul class="features">
+            @for (f of s.features; track $index) {
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                {{ i18n.t(f) }}
+              </li>
+            }
+          </ul>
+        </div>
+
+        <aside class="side">
+          <h2>{{ i18n.t(ui.stack) }}</h2>
+          <dl class="stack">
+            @for (t of s.stack; track t.name) {
+              <div>
+                <dt>{{ t.name }}</dt>
+                <dd>{{ i18n.t(t.why) }}</dd>
+              </div>
+            }
+          </dl>
+
+          <h2 class="mt">{{ i18n.t(ui.role) }}</h2>
+          <ul class="role">
+            @for (r of s.role; track $index) {
+              <li>{{ i18n.t(r) }}</li>
+            }
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section gallery-section">
+      <div class="shell">
+        <h2 class="gallery-title">{{ i18n.t(ui.gallery) }} <span>{{ s.shots.length }}</span></h2>
+        <ul class="gallery">
+          @for (shot of s.shots; track shot.src; let i = $index) {
+            <li>
+              <button type="button" class="shot" (click)="open(i)" [attr.aria-label]="i18n.t(shot.caption)">
+                <img [src]="shot.src" alt="" loading="lazy" />
+              </button>
+              <p class="caption">{{ i18n.t(shot.caption) }}</p>
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="next">
+      <div class="shell">
+        <a class="next-link" [routerLink]="['/projets', next().slug]">
+          <span class="next-label">{{ i18n.t(ui.next) }}</span>
+          <span class="next-name">{{ next().name }}</span>
+          <span class="next-kind">{{ i18n.t(next().kind) }}</span>
+        </a>
+      </div>
+    </section>
+
+    @if (zoom() !== null) {
+      <div class="lightbox" role="dialog" aria-modal="true" [attr.aria-label]="i18n.t(s.shots[zoom()!].caption)" (click)="close()">
+        <figure (click)="$event.stopPropagation()">
+          <img [src]="s.shots[zoom()!].src" [alt]="i18n.t(s.shots[zoom()!].caption)" />
+          <figcaption>
+            <span>{{ zoom()! + 1 }} / {{ s.shots.length }}</span>
+            {{ i18n.t(s.shots[zoom()!].caption) }}
+          </figcaption>
+        </figure>
+        <button type="button" class="lb-btn lb-prev" (click)="step(-1); $event.stopPropagation()" aria-label="Précédent">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="lb-btn lb-next" (click)="step(1); $event.stopPropagation()" aria-label="Suivant">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <button type="button" class="lb-btn lb-close" (click)="close()" [attr.aria-label]="i18n.t(ui.close)">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    }
+  </main>
+}

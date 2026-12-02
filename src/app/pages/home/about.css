@@ -1,0 +1,248 @@
+.skills {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Skill table ---------- */
+.skill-table {
+  margin: 0;
+  border-top: 1.5px solid var(--ink);
+}
+
+.skill-row {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+
+.skill-row dt {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.skill-row dd {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  font-weight: 600;
+  font-size: 0.93rem;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.chip:hover {
+  border-color: var(--olive);
+  background: var(--olive-soft);
+}
+
+.chip-soft {
+  border-color: transparent;
+  background: var(--sea-soft);
+  color: #0f4c60;
+}
+
+/* ---------- Certificates & languages ---------- */
+.extras {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 4rem);
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.extra h3 {
+  font-size: var(--step-1);
+  font-weight: 700;
+  margin-bottom: 1.1rem;
+}
+
+.certs,
+.langs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.certs li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-m);
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.certs .icon {
+  color: var(--saffron);
+  width: 26px;
+  height: 26px;
+}
+
+.certs span {
+  display: grid;
+}
+
+.certs small {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.lang-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.4rem;
+}
+
+.lang-head span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--olive), var(--sea));
+}
+
+.soft-title {
+  margin-top: 2rem;
+}
+
+.soft {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ---------- Contact ---------- */
+.contact {
+  background: var(--ink);
+  color: var(--paper);
+  padding-top: clamp(4rem, 9vw, 6.5rem);
+}
+
+.contact-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.contact h2 {
+  font-size: var(--step-5);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.contact-lead {
+  margin-top: 1.25rem;
+  max-width: 44ch;
+  font-size: var(--step-1);
+  color: #c4d0c8;
+  line-height: 1.5;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.btn-light {
+  background: var(--saffron);
+  color: var(--ink);
+}
+
+.btn-light:hover {
+  background: #f0b555;
+}
+
+.btn-outline-light {
+  background: transparent;
+  color: var(--paper);
+  border-color: rgba(244, 246, 243, 0.4);
+}
+
+.btn-outline-light:hover {
+  border-color: var(--paper);
+}
+
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(244, 246, 243, 0.18);
+}
+
+.contact-list li {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid rgba(244, 246, 243, 0.18);
+}
+
+.c-label {
+  color: #9fb0a6;
+  font-size: 0.92rem;
+}
+
+.contact-list a {
+  color: var(--paper);
+  text-decoration: none;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.contact-list a:hover {
+  color: var(--saffron);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: clamp(4rem, 8vw, 6rem);
+  padding-block: 1.75rem;
+  border-top: 1px solid rgba(244, 246, 243, 0.18);
+  color: #9fb0a6;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 860px) {
+  .skill-row {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .extras,
+  .contact-inner {
+    grid-template-columns: 1fr;
+  }
+}
