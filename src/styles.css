@@ -194,7 +194,77 @@ p {
   flex: none;
 }
 
+/* ------------------------------------------------------------------
+   Scroll reveal (classes added by App) and hover effects
+   ------------------------------------------------------------------ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s ease-out var(--reveal-delay, 0ms),
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--reveal-delay, 0ms);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* cards lift on hover */
+.repo,
+.op,
+.job,
+.certs li,
+.side {
+  transition:
+    opacity 0.7s ease-out var(--reveal-delay, 0ms),
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s,
+    background-color 0.2s;
+}
+
+.repo.is-in:hover,
+.op.is-in:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 46px -26px rgba(23, 35, 29, 0.55);
+  z-index: 1;
+}
+
+.certs li:hover {
+  transform: translateX(6px);
+}
+
+.case-visual {
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s;
+}
+
+.case-visual:hover {
+  transform: translateY(-6px) rotate(-0.6deg);
+  box-shadow: 0 34px 60px -34px rgba(23, 35, 29, 0.55);
+}
+
+.repo-shot img,
+.op-shot img {
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s;
+}
+
+.repo:hover .repo-shot img,
+.op:hover .op-shot img {
+  transform: scale(1.05);
+}
+
+/* buttons */
+.btn-primary:hover,
+.btn-ghost:hover {
+  transform: translateY(-2px);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
   *,
   *::before,
   *::after {

@@ -1,8 +1,14 @@
 <header class="nav" [class.is-scrolled]="scrolled()" [class.is-open]="open()">
+  <span class="progress" aria-hidden="true" [style.transform]="'scaleX(' + progress() + ')'"></span>
   <div class="nav-inner shell">
     <a href="#/" class="brand" (click)="home($event)" aria-label="Ala Chaabouni, accueil">
-      <span class="brand-mark" aria-hidden="true">ac</span>
-      <span class="brand-name">Ala Chaabouni</span>
+      <span class="brand-photo" aria-hidden="true">
+        <img [src]="profile.photo" alt="" width="40" height="40" />
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Ala Chaabouni</span>
+        <span class="brand-role">{{ i18n.isFr() ? 'Développeur Full Stack & IA' : 'Full Stack & AI Developer' }}</span>
+      </span>
     </a>
 
     <nav class="links" id="main-nav" [attr.aria-label]="i18n.isFr() ? 'Navigation principale' : 'Main navigation'">

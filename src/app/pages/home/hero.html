@@ -1,8 +1,21 @@
 <section class="hero" id="accueil">
+  <!-- Animated background: soft colour blobs over a dot grid -->
+  <div class="bg" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+  </div>
+
   <div class="shell hero-grid">
     <div class="intro">
-      <p class="hello">{{ i18n.t(ui.hello) }}</p>
-      <h1 class="name">Ala<br />Chaabouni</h1>
+      <p class="hello">
+        <span class="wave" aria-hidden="true">👋</span>
+        {{ i18n.t(ui.hello) }}
+      </p>
+      <h1 class="name">
+        <span class="line"><span>Ala</span></span>
+        <span class="line"><span>Chaabouni</span></span>
+      </h1>
 
       <p class="role" aria-live="polite">
         @for (r of ui.roles; track $index) {
@@ -22,7 +35,7 @@
       </p>
 
       <div class="cta">
-        <a href="#/" class="btn btn-primary" (click)="go('projets', $event)">{{ i18n.t(ui.seeProjects) }}</a>
+        <a href="#/" class="btn btn-primary btn-shine" (click)="go('projets', $event)">{{ i18n.t(ui.seeProjects) }}</a>
         <a href="#/" class="btn btn-ghost" (click)="go('contact', $event)">{{ i18n.t(ui.contactMe) }}</a>
       </div>
 
@@ -45,41 +58,45 @@
       </ul>
     </div>
 
-    <div class="visual">
-      <div class="photo">
-        <img [src]="profile.photo" [alt]="i18n.t(ui.photoAlt)" width="640" height="640" />
-      </div>
+    <!-- Portrait with animated ring, follows the pointer slightly -->
+    <div class="visual" (pointermove)="tilt($event)" (pointerleave)="resetTilt()">
+      <div class="portrait" [style.transform]="tiltTransform()">
+        <span class="ring" aria-hidden="true"></span>
+        <span class="glow" aria-hidden="true"></span>
+        <div class="photo">
+          <img [src]="profile.photo" [alt]="i18n.t(ui.photoAlt)" width="640" height="640" />
+        </div>
 
-    <!-- Signature element: the real list of public repositories -->
-    <figure class="terminal" aria-labelledby="terminal-caption">
-      <div class="term-bar">
-        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="term-title">~/github/{{ profile.githubHandle }}</span>
+        <span class="chip c1" aria-hidden="true">
+          <i class="chip-dot" style="--c: #61dafb"></i>React · Angular
+        </span>
+        <span class="chip c2" aria-hidden="true">
+          <i class="chip-dot" style="--c: #02569b"></i>Flutter
+        </span>
+        <span class="chip c3" aria-hidden="true">
+          <i class="chip-dot" style="--c: #ee4c2c"></i>PyTorch · ViT
+        </span>
+        <span class="chip c4" aria-hidden="true">
+          <i class="chip-dot" style="--c: #2496ed"></i>Docker · K8s
+        </span>
+
+        <div class="stat-card" aria-hidden="true">
+          <span class="stat-value">91,1 %</span>
+          <span class="stat-label">TunOVIT · {{ i18n.isFr() ? 'exactitude' : 'accuracy' }}</span>
+        </div>
       </div>
-      <div class="term-body">
-        <p class="cmd"><span class="prompt">ala&#64;sfax</span> <span class="path">~/github/{{ profile.githubHandle }}</span> $ ls -t</p>
-        <ul class="repo-list">
-          @for (r of repos; track r.repo; let i = $index) {
-            <li [style.--i]="i">
-              <a [href]="r.url" target="_blank" rel="noopener noreferrer">
-                <span class="r-name">{{ r.repo }}/</span>
-                <span class="r-lang" [attr.data-lang]="r.language">{{ r.language }}</span>
-                <span class="r-date">{{ date(r.date) }}</span>
-              </a>
-            </li>
-          }
-        </ul>
-        <p class="cmd cursor-line"><span class="prompt">ala&#64;sfax</span> <span class="path">~</span> $ <span class="cursor" aria-hidden="true"></span></p>
-      </div>
-      <figcaption id="terminal-caption">{{ i18n.t(ui.terminalHint) }}</figcaption>
-    </figure>
     </div>
   </div>
 
+  <!-- Domains: infinite marquee -->
   <div class="domains" aria-label="Domaines">
-    <div class="shell domains-row">
-      @for (d of domains; track $index) {
-        <span>{{ i18n.t(d) }}</span>
+    <div class="marquee">
+      @for (copy of [0, 1]; track copy) {
+        <div class="marquee-group" [attr.aria-hidden]="copy === 1">
+          @for (d of domains; track $index) {
+            <span>{{ i18n.t(d) }}</span>
+          }
+        </div>
       }
     </div>
   </div>

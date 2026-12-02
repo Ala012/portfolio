@@ -15,6 +15,7 @@ export class Navbar {
   readonly ui = UI.nav;
   readonly profile = PROFILE;
   readonly scrolled = signal(false);
+  readonly progress = signal(0);
   readonly open = signal(false);
 
   readonly links = [
@@ -28,6 +29,8 @@ export class Navbar {
   @HostListener('window:scroll')
   onScroll(): void {
     this.scrolled.set(window.scrollY > 12);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    this.progress.set(max > 0 ? Math.min(1, window.scrollY / max) : 0);
   }
 
   go(id: string, event: Event): void {
