@@ -5,3 +5,4 @@ dist/
 *.log
 .DS_Store
 publier-portfolio.ps1
+public/cv/*.avif

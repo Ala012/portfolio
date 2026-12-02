@@ -6,12 +6,16 @@ Portfolio personnel d'**Ala Chaabouni**, développeur full stack et data analyst
 
 ## Contenu
 
-- **Parcours** : baccalauréat, licence Big Data (ISIMS), master en informatique (ISIMS), cycle ingénieur (IPSAS)
-- **Expérience** : stages chez ASM (Angular, Laravel, MySQL) et Swiftcode (MERN)
-- **Études de cas** avec captures d'écran :
+- **Parcours** : baccalauréat, licence Big Data (ISIMS), master de recherche (ISIMS), cycle ingénieur (IPSAS)
+- **Expérience** : stages chez Iovision (BI prédictive), ASM (Angular, Laravel) et Swiftcode (MERN)
+- **Études de cas** avec captures d'écran des applications en fonctionnement :
+  - **TunOVIT** — mémoire de master : détection des maladies de l'olivier, CNN + Vision Transformer
+  - **Iovision Decision Center** — stage ingénieur : plateforme de Business Intelligence et d'analyse prédictive
   - **JobConnect** — application mobile de recrutement (Flutter, NestJS, MongoDB)
   - **DataShow Pro** — réservation de vidéoprojecteurs (React, Express, Prisma, MySQL)
-- **Projets académiques publiés sur GitHub** : WebTours QA, CleanArchBank, MicroservicesApp, CleanArch, NOVA Store
+  - **NOVA Store** — boutique en ligne (ASP.NET Core MVC, .NET 10)
+- **DevOps & MLOps** : dérive et réentraînement automatique, pipeline MLflow/DVC, CI/CD Docker, Kubernetes/GitOps
+- **Projets académiques publiés sur GitHub** : WebTours QA, CleanArchBank, MicroservicesApp, CleanArch, NOVA Store, JobConnect
 - **Compétences, certificats et langues**
 - Interface **français / anglais**, CV téléchargeable
 

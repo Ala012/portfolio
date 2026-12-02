@@ -21,6 +21,9 @@
             </p>
             <h3>{{ i18n.t(e.title) }}</h3>
             <p class="step-school">{{ i18n.t(e.school) }}</p>
+            @if (e.detail) {
+              <p class="step-detail">{{ i18n.t(e.detail) }}</p>
+            }
           </div>
         </li>
       }
@@ -56,6 +59,9 @@
                 <li class="tag">{{ s }}</li>
               }
             </ul>
+            @if (x.caseStudy) {
+              <a class="job-link" [routerLink]="['/projets', x.caseStudy]">{{ i18n.t(ui.projects.open) }}</a>
+            }
           </div>
         </article>
       }

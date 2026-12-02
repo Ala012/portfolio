@@ -126,9 +126,41 @@
   height: 20px;
 }
 
+/* ---------- Photo + terminal ---------- */
+.visual {
+  position: relative;
+}
+
+.photo {
+  width: min(78%, 420px);
+  margin-left: auto;
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  background: #3b0b0b;
+  box-shadow: 0 30px 60px -30px rgba(23, 35, 29, 0.55);
+  position: relative;
+}
+
+.photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
 /* ---------- Terminal (signature element) ---------- */
 .terminal {
-  margin: 0;
+  position: relative;
+  width: 88%;
+  margin: -34% 0 0;
   border-radius: var(--radius-l);
   background: var(--ink);
   color: #dfe7e1;
@@ -317,6 +349,13 @@
 
   .terminal {
     transform: none;
+    width: 100%;
+    margin-top: -18%;
+  }
+
+  .photo {
+    width: min(70%, 320px);
+    margin-inline: auto;
   }
 }
 

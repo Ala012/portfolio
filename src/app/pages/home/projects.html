@@ -10,7 +10,7 @@
     <div class="cases">
       @for (c of cases; track c.slug; let odd = $odd) {
         <article class="case" [class.flip]="odd">
-          <a class="case-visual" [routerLink]="['/projets', c.slug]" [attr.aria-label]="c.name" tabindex="-1">
+          <a class="case-visual" [class]="'case-visual tint-' + c.slug" [routerLink]="['/projets', c.slug]" [attr.aria-label]="c.name" tabindex="-1">
             @if (c.device === 'phone') {
               <div class="phones">
                 @for (s of phoneTrio; track s) {
@@ -19,8 +19,10 @@
               </div>
             } @else {
               <div class="browser">
-                <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>localhost:5174/admin</span></div>
-                <img [src]="c.cover" alt="" loading="lazy" />
+                <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>{{ c.url }}</span></div>
+                <div class="browser-view">
+                  <img [src]="c.cover" alt="" loading="lazy" />
+                </div>
               </div>
             }
           </a>
@@ -29,6 +31,16 @@
             <p class="case-kind">{{ i18n.t(c.kind) }}</p>
             <h4>{{ c.name }}</h4>
             <p class="case-tagline">{{ i18n.t(c.tagline) }}</p>
+            @if (c.metrics) {
+              <dl class="case-metrics">
+                @for (m of c.metrics.slice(0, 2); track m.value) {
+                  <div>
+                    <dt>{{ m.value }}</dt>
+                    <dd>{{ i18n.t(m.label) }}</dd>
+                  </div>
+                }
+              </dl>
+            }
             <ul class="case-stack" aria-label="Technologies">
               @for (s of c.stack; track s.name) {
                 <li class="tag">{{ s.name }}</li>
@@ -48,11 +60,50 @@
       }
     </div>
 
+    <!-- DevOps & MLOps -->
+    <div class="ops-head">
+      <h3 class="group-title">{{ i18n.t(ui.devops) }}</h3>
+      <p class="ops-lead">{{ i18n.t(ui.devopsLead) }}</p>
+    </div>
+
+    <div class="ops">
+      @for (o of ops; track $index) {
+        <article class="op" [class.op-wide]="$index === 0" [class.op-text]="!o.image">
+          @if (o.image) {
+            <button type="button" class="op-shot" (click)="zoom.set(o.image)" [attr.aria-label]="i18n.t(ui.zoom)">
+              <img [src]="o.image" alt="" loading="lazy" />
+            </button>
+          }
+          <div class="op-body">
+            <h4>{{ i18n.t(o.name) }}</h4>
+            <p>{{ i18n.t(o.description) }}</p>
+            @if (o.caption) {
+              <p class="op-caption">{{ i18n.t(o.caption) }}</p>
+            }
+            <ul class="repo-tags" aria-label="Technologies">
+              @for (t of o.tags; track t) {
+                <li class="tag">{{ t }}</li>
+              }
+            </ul>
+            <p class="op-private">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              {{ i18n.t(ui.privateRepo) }}
+            </p>
+          </div>
+        </article>
+      }
+    </div>
+
     <h3 class="group-title">{{ i18n.t(ui.academic) }}</h3>
 
     <ul class="repos">
       @for (r of repos; track r.repo) {
         <li class="repo">
+          @if (r.image) {
+            <div class="repo-shot">
+              <img [src]="r.image" alt="" loading="lazy" />
+            </div>
+          }
           <div class="repo-top">
             <svg class="repo-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
             <span class="repo-lang" [attr.data-lang]="r.language">{{ r.language }}</span>
@@ -74,4 +125,13 @@
       }
     </ul>
   </div>
+
+  @if (zoom(); as z) {
+    <div class="lightbox" role="dialog" aria-modal="true" (click)="zoom.set(null)">
+      <img [src]="z" alt="" (click)="$event.stopPropagation()" />
+      <button type="button" class="lb-close" (click)="zoom.set(null)" aria-label="Fermer">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+  }
 </section>

@@ -5,7 +5,7 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.25rem;
+  gap: 1.5rem;
   position: relative;
 }
 
@@ -79,6 +79,29 @@
   color: var(--muted);
   font-size: 0.95rem;
   line-height: 1.45;
+}
+
+.step-detail {
+  margin-top: 0.6rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--saffron);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.job-link {
+  display: inline-block;
+  margin-top: 1.1rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--saffron);
+}
+
+.job-link:hover {
+  color: var(--olive);
 }
 
 /* ---------- Experience ---------- */

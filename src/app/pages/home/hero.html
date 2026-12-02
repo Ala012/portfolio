@@ -45,6 +45,11 @@
       </ul>
     </div>
 
+    <div class="visual">
+      <div class="photo">
+        <img [src]="profile.photo" [alt]="i18n.t(ui.photoAlt)" width="640" height="640" />
+      </div>
+
     <!-- Signature element: the real list of public repositories -->
     <figure class="terminal" aria-labelledby="terminal-caption">
       <div class="term-bar">
@@ -68,6 +73,7 @@
       </div>
       <figcaption id="terminal-caption">{{ i18n.t(ui.terminalHint) }}</figcaption>
     </figure>
+    </div>
   </div>
 
   <div class="domains" aria-label="Domaines">
