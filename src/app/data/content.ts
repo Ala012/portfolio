@@ -672,10 +672,10 @@ export interface Specialty {
 export const SPECIALTIES: Specialty[] = [
   {
     badge: { fr: 'Ma spécialité', en: 'My speciality' },
-    title: { fr: 'IA & Data', en: 'AI & Data' },
+    title: { fr: 'IA & DevOps', en: 'AI & DevOps' },
     description: {
-      fr: "L'IA générative : de la reconnaissance de texte (OCR) aux modèles de langage (LLM) et aux systèmes RAG.",
-      en: 'Generative AI: from text recognition (OCR) to large language models (LLMs) and RAG systems.',
+      fr: "L'IA générative, de la reconnaissance de texte (OCR) aux modèles de langage (LLM) et aux systèmes RAG, jusqu'à sa mise en production : conteneurs, CI/CD et MLOps.",
+      en: 'Generative AI, from text recognition (OCR) to large language models (LLMs) and RAG systems, all the way to production: containers, CI/CD and MLOps.',
     },
     icon: 'ai',
     items: [
@@ -686,7 +686,10 @@ export const SPECIALTIES: Specialty[] = [
       { abbr: 'NLP', name: 'NLP' },
       { abbr: 'T2S', name: 'Text-to-SQL' },
       { abbr: 'ML', name: 'Machine Learning' },
-      { abbr: 'DL', name: 'Deep Learning' },
+      { abbr: 'DK', name: 'Docker' },
+      { abbr: 'K8S', name: 'Kubernetes' },
+      { abbr: 'CI', name: 'CI/CD' },
+      { abbr: 'OPS', name: 'MLOps' },
     ],
   },
   {
