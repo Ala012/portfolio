@@ -14,6 +14,7 @@ const REVEAL_SELECTOR = [
   '.op',
   '.repo',
   '.spec',
+  '.match',
   '.skill-card',
   '.extra',
   '.contact-inner > *',

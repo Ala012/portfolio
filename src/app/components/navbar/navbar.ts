@@ -24,6 +24,7 @@ export class Navbar {
     { id: 'parcours', label: UI.nav.journey },
     { id: 'experience', label: UI.nav.experience },
     { id: 'projets', label: UI.nav.projects },
+    { id: 'matching', label: { fr: 'Matching', en: 'Matching' } },
     { id: 'competences', label: UI.nav.skills },
     { id: 'contact', label: UI.nav.contact },
   ];

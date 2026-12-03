@@ -1,0 +1,153 @@
+<section class="match-section" id="matching">
+  <div class="shell">
+    <div class="match">
+      <div class="match-grid-bg" aria-hidden="true"></div>
+
+      <header class="match-head">
+        <p class="match-pill"><span class="live" aria-hidden="true"></span>Smart Job Matching</p>
+        <h2>{{ i18n.isFr() ? 'Trouvez la correspondance avec mon profil' : 'Find how well my profile matches' }}</h2>
+        <span class="match-rule" aria-hidden="true"></span>
+        <p class="match-lead">
+          {{ i18n.isFr()
+            ? 'Découvrez comment mes compétences et mon expérience répondent à votre opportunité.'
+            : 'See how my skills and experience fit your opportunity.' }}
+        </p>
+        <ol class="match-steps">
+          @for (s of steps; track $index) {
+            <li><span>{{ $index + 1 }}</span>{{ i18n.t(s) }}</li>
+          }
+        </ol>
+      </header>
+
+      <div class="match-form">
+        <label for="job-text">{{ i18n.isFr() ? 'Description du poste ou du stage' : 'Job or internship description' }}</label>
+        <textarea
+          id="job-text"
+          rows="5"
+          [value]="text()"
+          (input)="onInput($event)"
+          [attr.maxlength]="max"
+          [placeholder]="i18n.isFr()
+            ? 'Collez ici la description complète de l’offre (missions, profil recherché, compétences requises…). Français ou anglais.'
+            : 'Paste the full job description here (tasks, profile, required skills…). French or English.'"></textarea>
+        <p class="count">{{ length() }} / {{ max }}</p>
+
+        <button type="button" class="analyse" (click)="analyse()" [disabled]="length() < 20">
+          {{ i18n.isFr() ? 'Analyser mon match' : 'Analyse my match' }}
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </button>
+
+        <div class="form-foot">
+          <span>{{ i18n.isFr()
+            ? 'Résultat instantané · Français ou anglais · Analyse faite dans votre navigateur, rien n’est envoyé'
+            : 'Instant result · French or English · Runs in your browser, nothing is sent' }}</span>
+          <button type="button" class="clear" (click)="clear()" [disabled]="length() === 0 && !result()">
+            {{ i18n.isFr() ? 'Effacer' : 'Clear' }}
+          </button>
+        </div>
+
+        @if (empty()) {
+          <p class="no-result" role="status">
+            {{ i18n.isFr()
+              ? 'Aucune technologie reconnue dans ce texte. Collez la description complète, avec les compétences demandées.'
+              : 'No technology recognised in this text. Paste the full description, including the required skills.' }}
+          </p>
+        }
+      </div>
+
+      @if (result(); as r) {
+        <div class="result" id="match-result" role="region" [attr.aria-label]="i18n.isFr() ? 'Résultat' : 'Result'">
+          <div class="score">
+            <svg viewBox="0 0 120 120" class="score-ring" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" class="track" />
+              <circle cx="60" cy="60" r="52" class="bar" [attr.stroke-dashoffset]="ring(r.score)" />
+            </svg>
+            <div class="score-text">
+              <strong>{{ r.score }} %</strong>
+              <span>{{ verdict(r.score) }}</span>
+            </div>
+            <p class="score-help">
+              {{ i18n.isFr()
+                ? r.matched.length + ' technologie(s) demandée(s) sur ' + (r.matched.length + r.missing.length) + ' déjà utilisée(s) en projet ou en stage.'
+                : r.matched.length + ' of ' + (r.matched.length + r.missing.length) + ' requested technologies already used in projects or internships.' }}
+            </p>
+            @if (r.internship) {
+              <p class="badge-ok">{{ i18n.isFr() ? 'Disponible pour un stage' : 'Available for an internship' }}</p>
+            }
+          </div>
+
+          <div class="result-body">
+            <h3>{{ i18n.isFr() ? 'Compétences en commun' : 'Shared skills' }}</h3>
+            <ul class="tags ok">
+              @for (m of r.matched; track m) {
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+                  {{ m }}
+                </li>
+              }
+            </ul>
+
+            @if (r.missing.length) {
+              <h3>{{ i18n.isFr() ? 'À approfondir' : 'To explore' }}</h3>
+              <ul class="tags todo">
+                @for (m of r.missing; track m) {
+                  <li>{{ m }}</li>
+                }
+              </ul>
+            }
+
+            @if (r.projects.length) {
+              <h3>{{ i18n.isFr() ? 'Projets qui le démontrent' : 'Projects that show it' }}</h3>
+              <ul class="targets">
+                @for (p of r.projects; track p.target.title) {
+                  <li>
+                    @if (p.target.route) {
+                      <a [routerLink]="['/projets', p.target.route]">
+                        <strong>{{ p.target.title }}</strong>
+                        <small>{{ i18n.t(p.target.kind) }} · {{ p.common.join(', ') }}</small>
+                      </a>
+                    } @else if (p.target.url) {
+                      <a [href]="p.target.url" target="_blank" rel="noopener noreferrer">
+                        <strong>{{ p.target.title }}</strong>
+                        <small>{{ i18n.t(p.target.kind) }} · {{ p.common.join(', ') }}</small>
+                      </a>
+                    } @else {
+                      <div>
+                        <strong>{{ p.target.title }}</strong>
+                        <small>{{ i18n.t(p.target.kind) }} · {{ p.common.join(', ') }}</small>
+                      </div>
+                    }
+                  </li>
+                }
+              </ul>
+            }
+
+            @if (r.experiences.length) {
+              <h3>{{ i18n.isFr() ? 'Expériences liées' : 'Related experience' }}</h3>
+              <ul class="targets">
+                @for (x of r.experiences; track x.target.title) {
+                  <li>
+                    <div>
+                      <strong>{{ x.target.title }}</strong>
+                      <small>{{ i18n.t(x.target.kind) }} · {{ x.common.join(', ') }}</small>
+                    </div>
+                  </li>
+                }
+              </ul>
+            }
+
+            <a class="contact-cta" [href]="mailto()">
+              {{ i18n.isFr() ? 'Me contacter pour ce poste' : 'Contact me about this role' }}
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+            <p class="disclaimer">
+              {{ i18n.isFr()
+                ? 'Analyse automatique par mots-clés : elle donne une première idée, un échange reste le meilleur moyen d’en juger.'
+                : 'Automatic keyword analysis: it gives a first idea, a conversation remains the best way to judge.' }}
+            </p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
