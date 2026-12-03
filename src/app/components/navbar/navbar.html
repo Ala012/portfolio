@@ -1,7 +1,7 @@
 <header class="nav" [class.is-scrolled]="scrolled()" [class.is-open]="open()">
   <span class="progress" aria-hidden="true" [style.transform]="'scaleX(' + progress() + ')'"></span>
   <div class="nav-inner shell">
-    <a href="#/" class="brand" (click)="home($event)" aria-label="Ala Chaabouni, accueil">
+    <a href="/" class="brand" (click)="home($event)" aria-label="Ala Chaabouni, accueil">
       <span class="brand-photo" aria-hidden="true">
         <img [src]="profile.photo" alt="" width="40" height="40" />
       </span>
@@ -13,7 +13,7 @@
 
     <nav class="links" id="main-nav" [attr.aria-label]="i18n.isFr() ? 'Navigation principale' : 'Main navigation'">
       @for (link of links; track link.id) {
-        <a [href]="'#/'" (click)="go(link.id, $event)">{{ i18n.t(link.label) }}</a>
+        <a href="/" (click)="go(link.id, $event)">{{ i18n.t(link.label) }}</a>
       }
     </nav>
 
