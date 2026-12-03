@@ -1,6 +1,6 @@
 # Portfolio
 
-**Site en ligne : https://ala012.github.io/**
+**Site en ligne : https://ala012.github.io/portfolio/**
 
 ## Stack
 
@@ -37,26 +37,28 @@ npx ng serve --port 4300
 ## Construire
 
 ```bash
-npm run build
+npm run build -- --base-href /portfolio/
 ```
 
 Le site statique est généré dans `dist/ala-portfolio/browser`.
 
+> Sous Git Bash (Windows), préfixer la commande par `MSYS_NO_PATHCONV=1`, sinon `/portfolio/` est converti en chemin Windows et le site déployé reste blanc.
+
 ## Déployer sur GitHub Pages
 
-Le site est servi par le dépôt `Ala012.github.io` (branche `main`) :
+Le site est servi depuis la branche `gh-pages` :
 
 ```bash
 cd dist/ala-portfolio/browser
 cp index.html 404.html
 touch .nojekyll
-git init -b main
+git init -b gh-pages
 git add -A
 git commit -m "Mise en ligne"
-git push -f https://github.com/Ala012/Ala012.github.io.git main
+git push -f https://github.com/Ala012/portfolio.git gh-pages
 ```
 
-Les URL sont propres (`/projets/tunovit`) : `404.html`, copie de `index.html`, permet à GitHub Pages d'ouvrir directement n'importe quelle page. L'ancienne adresse `ala012.github.io/portfolio/` redirige vers le nouveau site.
+Les URL sont propres, sans `#` (`/portfolio/projets/tunovit`) : `404.html`, copie de `index.html`, permet à GitHub Pages d'ouvrir directement n'importe quelle page.
 
 ## Structure
 
