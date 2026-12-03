@@ -13,6 +13,7 @@ const REVEAL_SELECTOR = [
   '.case',
   '.op',
   '.repo',
+  '.spec',
   '.skill-row',
   '.extra',
   '.contact-inner > *',

@@ -6,6 +6,32 @@
       <p>{{ i18n.t(ui.skills.lead) }}</p>
     </header>
 
+    <div class="specialties">
+      @for (sp of specialties; track sp.icon) {
+        <article class="spec" [class.spec-eng]="sp.icon === 'engineering'">
+          <div class="spec-main">
+            <span class="spec-badge">{{ i18n.t(sp.badge) }}</span>
+            <h3 class="spec-title">
+              <span class="spec-icon" aria-hidden="true">
+                @if (sp.icon === 'ai') {
+                  <svg class="icon" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>
+                } @else {
+                  <svg class="icon" viewBox="0 0 24 24"><path d="m8 9-4 3 4 3"/><path d="m16 9 4 3-4 3"/><path d="m14 5-4 14"/></svg>
+                }
+              </span>
+              {{ i18n.t(sp.title) }}
+            </h3>
+            <p class="spec-desc">{{ i18n.t(sp.description) }}</p>
+          </div>
+          <ul class="spec-items">
+            @for (it of sp.items; track it.name) {
+              <li><span class="spec-abbr">{{ it.abbr }}</span>{{ it.name }}</li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+
     <dl class="skill-table">
       @for (g of skills; track $index) {
         <div class="skill-row">

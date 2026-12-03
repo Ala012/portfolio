@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { LangService } from '../../lang.service';
-import { CERTIFICATES, LANGUAGES, PROFILE, SKILLS, SOFT_SKILLS, UI } from '../../data/content';
+import { CERTIFICATES, LANGUAGES, PROFILE, SKILLS, SOFT_SKILLS, SPECIALTIES, UI } from '../../data/content';
 
 @Component({
   selector: 'app-about',
@@ -11,6 +11,7 @@ export class About {
   readonly i18n = inject(LangService);
   readonly ui = UI;
   readonly skills = SKILLS;
+  readonly specialties = SPECIALTIES;
   readonly soft = SOFT_SKILLS;
   readonly certificates = CERTIFICATES;
   readonly languages = LANGUAGES;

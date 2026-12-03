@@ -659,16 +659,66 @@ export interface SkillGroup {
   items: string[];
 }
 
+export interface Specialty {
+  badge: T;
+  title: T;
+  description: T;
+  icon: 'ai' | 'engineering';
+  items: { abbr: string; name: string }[];
+}
+
+/** Highlight cards shown above the skill table. */
+export const SPECIALTIES: Specialty[] = [
+  {
+    badge: { fr: 'Ma spécialité', en: 'My speciality' },
+    title: { fr: 'IA & Data', en: 'AI & Data' },
+    description: {
+      fr: "L'IA générative : de la reconnaissance de texte (OCR) aux modèles de langage (LLM) et aux systèmes RAG.",
+      en: 'Generative AI: from text recognition (OCR) to large language models (LLMs) and RAG systems.',
+    },
+    icon: 'ai',
+    items: [
+      { abbr: 'LLM', name: 'LLM' },
+      { abbr: 'RAG', name: 'RAG' },
+      { abbr: 'AA', name: 'Agentic AI' },
+      { abbr: 'FAI', name: 'FAISS' },
+      { abbr: 'NLP', name: 'NLP' },
+      { abbr: 'T2S', name: 'Text-to-SQL' },
+      { abbr: 'ML', name: 'Machine Learning' },
+      { abbr: 'DL', name: 'Deep Learning' },
+    ],
+  },
+  {
+    badge: { fr: 'Technique', en: 'Technical' },
+    title: { fr: 'Engineering', en: 'Engineering' },
+    description: {
+      fr: 'Des API propres, documentées et livrées automatiquement : du code versionné jusqu’au déploiement.',
+      en: 'Clean, documented APIs delivered automatically: from versioned code to deployment.',
+    },
+    icon: 'engineering',
+    items: [
+      { abbr: 'API', name: 'REST API' },
+      { abbr: 'SW', name: 'Swagger' },
+      { abbr: 'GIT', name: 'Git' },
+      { abbr: 'GH', name: 'GitHub' },
+      { abbr: 'CI', name: 'CI/CD' },
+      { abbr: 'DK', name: 'Docker' },
+      { abbr: 'CA', name: 'Clean Architecture' },
+      { abbr: 'MS', name: 'Microservices' },
+    ],
+  },
+];
+
 export const SKILLS: SkillGroup[] = [
   { title: { fr: 'Frameworks web', en: 'Web frameworks' }, items: ['Angular', 'React', 'Node.js', 'Laravel', 'Spring Boot', 'ASP.NET Core', 'NestJS', 'FastAPI'] },
   { title: { fr: 'Langages web', en: 'Web languages' }, items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'PHP'] },
   { title: { fr: 'Mobile', en: 'Mobile' }, items: ['Flutter', 'Dart'] },
   { title: { fr: 'Langages de programmation', en: 'Programming languages' }, items: ['C', 'Java', 'Python', 'C#'] },
-  { title: { fr: 'IA & Deep Learning', en: 'AI & Deep Learning' }, items: ['PyTorch', 'Vision Transformer', 'CNN', 'scikit-learn', 'ONNX Runtime', 'Grad-CAM++'] },
+  { title: { fr: 'IA & Deep Learning', en: 'AI & Deep Learning' }, items: ['LLM', 'RAG', 'Agentic AI', 'FAISS', 'NLP', 'Text-to-SQL', 'OCR', 'Machine Learning', 'PyTorch', 'Vision Transformer', 'CNN', 'scikit-learn', 'ONNX Runtime'] },
   { title: { fr: 'Data & BI', en: 'Data & BI' }, items: ['Pandas', 'Business Intelligence', 'Big Data', 'Chart.js'] },
   { title: { fr: 'Bases de données', en: 'Databases' }, items: ['MySQL', 'MongoDB'] },
-  { title: { fr: 'Conception logicielle', en: 'Software design' }, items: ['UML', 'Design patterns', 'Clean Architecture', 'Microservices', 'Scrum'] },
-  { title: { fr: 'DevOps & MLOps', en: 'DevOps & MLOps' }, items: ['Docker', 'Kubernetes', 'Terraform', 'Argo CD', 'GitHub Actions', 'Jenkins', 'MLflow', 'DVC', 'Prometheus', 'Grafana', 'Git'] },
+  { title: { fr: 'API & conception', en: 'APIs & design' }, items: ['REST API', 'Swagger / OpenAPI', 'UML', 'Design patterns', 'Clean Architecture', 'Microservices', 'Scrum'] },
+  { title: { fr: 'DevOps & MLOps', en: 'DevOps & MLOps' }, items: ['Git', 'GitHub', 'CI/CD', 'GitHub Actions', 'Jenkins', 'Docker', 'Kubernetes', 'Terraform', 'Argo CD', 'MLflow', 'DVC', 'Prometheus', 'Grafana'] },
   { title: { fr: 'Tests', en: 'Testing' }, items: ['pytest', 'Selenium', 'Postman', 'Jira / Xray'] },
 ];
 
