@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, HostListener, computed, inject, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LangService } from '../../lang.service';
 import { PROFILE } from '../../data/content';
@@ -41,8 +41,11 @@ const MAX = 10000;
   templateUrl: './job-match.html',
   styleUrl: './job-match.css',
 })
-export class JobMatch {
+export class JobMatch implements AfterViewInit {
   readonly i18n = inject(LangService);
+  private readonly host = inject(ElementRef<HTMLElement>);
+  /** Emitted when the panel should close. */
+  readonly closed = output<void>();
   readonly max = MAX;
   readonly text = signal('');
   readonly result = signal<MatchResult | null>(null);
@@ -63,6 +66,15 @@ export class JobMatch {
       : '';
     return `mailto:${PROFILE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
+
+  ngAfterViewInit(): void {
+    setTimeout(() => this.host.nativeElement.querySelector('textarea')?.focus(), 250);
+  }
+
+  @HostListener('document:keydown.escape')
+  close(): void {
+    this.closed.emit();
+  }
 
   onInput(e: Event): void {
     const v = (e.target as HTMLTextAreaElement).value.slice(0, MAX);
@@ -107,7 +119,7 @@ export class JobMatch {
       internship: /\b(stage|stagiaire|pfe|internship|intern|alternance|apprentissage)\b/.test(t),
     });
 
-    setTimeout(() => document.getElementById('match-result')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+    setTimeout(() => this.host.nativeElement.querySelector('#match-result')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
   }
 
   verdict(score: number): string {

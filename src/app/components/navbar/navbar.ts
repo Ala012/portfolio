@@ -1,12 +1,14 @@
-import { Component, HostListener, inject, signal } from '@angular/core';
+import { Component, HostListener, effect, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { LangService } from '../../lang.service';
 import { ThemeService } from '../../theme.service';
 import { PROFILE, UI } from '../../data/content';
 import { goToSection } from '../../scroll';
+import { JobMatch } from '../../pages/home/job-match';
 
 @Component({
   selector: 'app-navbar',
+  imports: [JobMatch],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })
@@ -19,12 +21,25 @@ export class Navbar {
   readonly scrolled = signal(false);
   readonly progress = signal(0);
   readonly open = signal(false);
+  /** Smart Job Matching panel. */
+  readonly matchOpen = signal(false);
+
+  constructor() {
+    // lock page scroll while the panel is open
+    effect(() => {
+      document.body.style.overflow = this.matchOpen() ? 'hidden' : '';
+    });
+  }
+
+  openMatch(): void {
+    this.open.set(false);
+    this.matchOpen.set(true);
+  }
 
   readonly links = [
     { id: 'parcours', label: UI.nav.journey },
     { id: 'experience', label: UI.nav.experience },
     { id: 'projets', label: UI.nav.projects },
-    { id: 'matching', label: { fr: 'Matching', en: 'Matching' } },
     { id: 'competences', label: UI.nav.skills },
     { id: 'contact', label: UI.nav.contact },
   ];

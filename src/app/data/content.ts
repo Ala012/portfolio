@@ -111,9 +111,6 @@ export const UI = {
     copy: { fr: 'Copier l’adresse', en: 'Copy address' },
     copied: { fr: 'Adresse copiée', en: 'Address copied' },
   },
-  footer: {
-    built: { fr: 'Conçu et développé avec Angular.', en: 'Designed and built with Angular.' },
-  },
   project: {
     back: { fr: 'Retour aux projets', en: 'Back to projects' },
     context: { fr: 'Le contexte', en: 'Context' },

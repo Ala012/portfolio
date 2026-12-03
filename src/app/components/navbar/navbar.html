@@ -41,6 +41,11 @@
         </span>
       </button>
 
+      <button type="button" class="match-btn" (click)="openMatch()" aria-haspopup="dialog">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>
+        <span>Matching</span>
+      </button>
+
       <a class="btn btn-primary cv" [href]="profile.cv" download="Ala_Chaabouni_CV.pdf">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
         <span>{{ i18n.t(ui.cv) }}</span>
@@ -58,3 +63,7 @@
     </div>
   </div>
 </header>
+
+@if (matchOpen()) {
+  <app-job-match (closed)="matchOpen.set(false)" />
+}
