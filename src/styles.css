@@ -30,6 +30,9 @@
   --step-4: clamp(2.2rem, 4vw, 2.441rem);
   --step-5: clamp(2.6rem, 6.5vw, 4.4rem);
 
+  /* always-dark surfaces (contact, metrics, DevOps cards...) */
+  --deep: #17231d;
+
   --radius-s: 8px;
   --radius-m: 14px;
   --radius-l: 22px;
@@ -37,10 +40,51 @@
   --nav-h: 68px;
 }
 
+/* ------------------------------------------------------------------
+   Dark theme (toggle in the navbar, stored in localStorage)
+   ------------------------------------------------------------------ */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #0e1513;
+  --paper-2: #18221e;
+  --surface: #131c18;
+  --ink: #e8eee9;
+  --ink-2: #c3cec6;
+  --muted: #8fa096;
+  --line: #26332d;
+  --olive: #95bb62;
+  --olive-soft: #1d2a18;
+  --sea: #62bddb;
+  --sea-soft: #13282f;
+  --saffron: #e8ab45;
+  --saffron-soft: #3a2c12;
+  --deep: #070c0a;
+}
+
+/* Inside always-dark blocks, keep light text and dark ink whatever the theme */
+.contact,
+.domains,
+.op,
+.metrics-band,
+.next,
+.spec,
+.lightbox {
+  --paper: #f4f6f3;
+  --ink: #17231d;
+}
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+html {
+  transition: background-color 0.3s;
+}
+
+body {
+  transition: background-color 0.3s, color 0.3s;
 }
 
 html {
@@ -257,6 +301,68 @@ p {
 .btn-primary:hover,
 .btn-ghost:hover {
   transform: translateY(-2px);
+}
+
+/* ------------------------------------------------------------------
+   Dark theme: components with hard-coded light colours
+   ------------------------------------------------------------------ */
+:root[data-theme='dark'] .nav.is-scrolled,
+:root[data-theme='dark'] .nav.is-open {
+  background: rgba(14, 21, 19, 0.86);
+}
+
+:root[data-theme='dark'] .hero .bg {
+  background-image: radial-gradient(rgba(232, 238, 233, 0.07) 1px, transparent 1px);
+}
+
+:root[data-theme='dark'] .hero .blob {
+  opacity: 0.22;
+}
+
+:root[data-theme='dark'] .hello {
+  background: rgba(19, 28, 24, 0.75);
+}
+
+:root[data-theme='dark'] .portrait .chip {
+  background: rgba(19, 28, 24, 0.82);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: var(--ink);
+}
+
+:root[data-theme='dark'] .case-visual {
+  background: linear-gradient(140deg, #1a2030 0%, #221b30 100%);
+}
+
+:root[data-theme='dark'] .tint-tunovit {
+  background: linear-gradient(140deg, #1b2716 0%, #222a1a 100%);
+}
+
+:root[data-theme='dark'] .tint-iovision {
+  background: linear-gradient(140deg, #171d2e 0%, #142429 100%);
+}
+
+:root[data-theme='dark'] .tint-datashow {
+  background: linear-gradient(140deg, #13282f 0%, #1d2a18 100%);
+}
+
+:root[data-theme='dark'] .tint-nova-store {
+  background: linear-gradient(140deg, #221a30 0%, #2a1a2a 100%);
+}
+
+:root[data-theme='dark'] .repo:hover {
+  background: var(--paper-2);
+}
+
+:root[data-theme='dark'] .chip-soft {
+  color: #a5d9ea;
+}
+
+:root[data-theme='dark'] .now {
+  color: #f0c070;
+}
+
+:root[data-theme='dark'] .op-text {
+  background: #2a3b1d;
 }
 
 @media (prefers-reduced-motion: reduce) {

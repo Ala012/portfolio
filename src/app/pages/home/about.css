@@ -281,7 +281,7 @@
 
 /* ---------- Contact ---------- */
 .contact {
-  background: var(--ink);
+  background: var(--deep);
   color: var(--paper);
   padding-top: clamp(4rem, 9vw, 6.5rem);
 }

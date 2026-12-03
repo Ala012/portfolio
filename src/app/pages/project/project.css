@@ -65,7 +65,7 @@ h1 {
 }
 
 .metrics-band {
-  background: var(--ink);
+  background: var(--deep);
   color: var(--paper);
 }
 
@@ -97,7 +97,7 @@ h1 {
 
 .hero-shot img {
   border-radius: 26px;
-  border: 6px solid var(--ink);
+  border: 6px solid var(--deep);
   box-shadow: 0 30px 50px -26px rgba(23, 35, 29, 0.55);
   max-width: 300px;
   margin-inline: auto;
@@ -281,7 +281,7 @@ h1 {
 }
 
 .is-phone .shot {
-  border: 4px solid var(--ink);
+  border: 4px solid var(--deep);
   border-radius: 22px;
 }
 
@@ -298,7 +298,7 @@ h1 {
 
 /* ---------- Next ---------- */
 .next {
-  background: var(--ink);
+  background: var(--deep);
   color: var(--paper);
 }
 

@@ -1,6 +1,7 @@
 import { Component, HostListener, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { LangService } from '../../lang.service';
+import { ThemeService } from '../../theme.service';
 import { PROFILE, UI } from '../../data/content';
 import { goToSection } from '../../scroll';
 
@@ -11,6 +12,7 @@ import { goToSection } from '../../scroll';
 })
 export class Navbar {
   readonly i18n = inject(LangService);
+  readonly themes = inject(ThemeService);
   private readonly router = inject(Router);
   readonly ui = UI.nav;
   readonly profile = PROFILE;

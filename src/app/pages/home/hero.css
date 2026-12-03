@@ -453,7 +453,7 @@
   display: grid;
   padding: 0.7rem 1rem;
   border-radius: 16px;
-  background: var(--ink);
+  background: var(--deep);
   color: var(--paper);
   box-shadow: 0 18px 34px -18px rgba(23, 35, 29, 0.7);
   transform: translateZ(60px);
@@ -477,7 +477,7 @@
 /* ---------- Domains marquee ---------- */
 .domains {
   border-block: 1px solid var(--line);
-  background: var(--ink);
+  background: var(--deep);
   color: var(--paper);
   overflow: hidden;
 }
