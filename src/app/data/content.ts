@@ -656,6 +656,7 @@ export const REPOS: Repo[] = [
 
 export interface SkillGroup {
   title: T;
+  icon: string;
   items: string[];
 }
 
@@ -710,16 +711,16 @@ export const SPECIALTIES: Specialty[] = [
 ];
 
 export const SKILLS: SkillGroup[] = [
-  { title: { fr: 'Frameworks web', en: 'Web frameworks' }, items: ['Angular', 'React', 'Node.js', 'Laravel', 'Spring Boot', 'ASP.NET Core', 'NestJS', 'FastAPI'] },
-  { title: { fr: 'Langages web', en: 'Web languages' }, items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'PHP'] },
-  { title: { fr: 'Mobile', en: 'Mobile' }, items: ['Flutter', 'Dart'] },
-  { title: { fr: 'Langages de programmation', en: 'Programming languages' }, items: ['C', 'Java', 'Python', 'C#'] },
-  { title: { fr: 'IA & Deep Learning', en: 'AI & Deep Learning' }, items: ['LLM', 'RAG', 'Agentic AI', 'FAISS', 'NLP', 'Text-to-SQL', 'OCR', 'Machine Learning', 'PyTorch', 'Vision Transformer', 'CNN', 'scikit-learn', 'ONNX Runtime'] },
-  { title: { fr: 'Data & BI', en: 'Data & BI' }, items: ['Pandas', 'Business Intelligence', 'Big Data', 'Chart.js'] },
-  { title: { fr: 'Bases de données', en: 'Databases' }, items: ['MySQL', 'MongoDB'] },
-  { title: { fr: 'API & conception', en: 'APIs & design' }, items: ['REST API', 'Swagger / OpenAPI', 'UML', 'Design patterns', 'Clean Architecture', 'Microservices', 'Scrum'] },
-  { title: { fr: 'DevOps & MLOps', en: 'DevOps & MLOps' }, items: ['Git', 'GitHub', 'CI/CD', 'GitHub Actions', 'Jenkins', 'Docker', 'Kubernetes', 'Terraform', 'Argo CD', 'MLflow', 'DVC', 'Prometheus', 'Grafana'] },
-  { title: { fr: 'Tests', en: 'Testing' }, items: ['pytest', 'Selenium', 'Postman', 'Jira / Xray'] },
+  { title: { fr: 'Frameworks web', en: 'Web frameworks' }, icon: 'layers', items: ['Angular', 'React', 'Node.js', 'Laravel', 'Spring Boot', 'ASP.NET Core', 'NestJS', 'FastAPI'] },
+  { title: { fr: 'Langages web', en: 'Web languages' }, icon: 'code', items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'PHP'] },
+  { title: { fr: 'Mobile', en: 'Mobile' }, icon: 'mobile', items: ['Flutter', 'Dart'] },
+  { title: { fr: 'Langages de programmation', en: 'Programming languages' }, icon: 'terminal', items: ['C', 'Java', 'Python', 'C#'] },
+  { title: { fr: 'IA & Deep Learning', en: 'AI & Deep Learning' }, icon: 'ai', items: ['LLM', 'RAG', 'Agentic AI', 'FAISS', 'NLP', 'Text-to-SQL', 'OCR', 'Machine Learning', 'PyTorch', 'Vision Transformer', 'CNN', 'scikit-learn', 'ONNX Runtime'] },
+  { title: { fr: 'Data & BI', en: 'Data & BI' }, icon: 'chart', items: ['Pandas', 'Business Intelligence', 'Big Data', 'Chart.js'] },
+  { title: { fr: 'Bases de données', en: 'Databases' }, icon: 'db', items: ['MySQL', 'MongoDB'] },
+  { title: { fr: 'API & conception', en: 'APIs & design' }, icon: 'api', items: ['REST API', 'Swagger / OpenAPI', 'UML', 'Design patterns', 'Clean Architecture', 'Microservices', 'Scrum'] },
+  { title: { fr: 'DevOps & MLOps', en: 'DevOps & MLOps' }, icon: 'devops', items: ['Git', 'GitHub', 'CI/CD', 'GitHub Actions', 'Jenkins', 'Docker', 'Kubernetes', 'Terraform', 'Argo CD', 'MLflow', 'DVC', 'Prometheus', 'Grafana'] },
+  { title: { fr: 'Tests', en: 'Testing' }, icon: 'test', items: ['pytest', 'Selenium', 'Postman', 'Jira / Xray'] },
 ];
 
 export const SOFT_SKILLS: T[] = [
