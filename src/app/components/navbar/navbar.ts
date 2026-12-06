@@ -20,6 +20,8 @@ export class Navbar {
   readonly profile = PROFILE;
   readonly scrolled = signal(false);
   readonly progress = signal(0);
+  /** Section currently in view, highlighted in the menu. */
+  readonly active = signal('');
   readonly open = signal(false);
   /** Smart Job Matching panel. */
   readonly matchOpen = signal(false);
@@ -49,6 +51,13 @@ export class Navbar {
     this.scrolled.set(window.scrollY > 12);
     const max = document.documentElement.scrollHeight - window.innerHeight;
     this.progress.set(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+
+    let current = '';
+    for (const l of this.links) {
+      const el = document.getElementById(l.id);
+      if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.5) current = l.id;
+    }
+    this.active.set(current);
   }
 
   go(id: string, event: Event): void {

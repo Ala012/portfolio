@@ -13,7 +13,7 @@
 
     <nav class="links" id="main-nav" [attr.aria-label]="i18n.isFr() ? 'Navigation principale' : 'Main navigation'">
       @for (link of links; track link.id) {
-        <a href="/" (click)="go(link.id, $event)">{{ i18n.t(link.label) }}</a>
+        <a href="/" [class.active]="active() === link.id" [attr.aria-current]="active() === link.id ? 'location' : null" (click)="go(link.id, $event)">{{ i18n.t(link.label) }}</a>
       }
     </nav>
 

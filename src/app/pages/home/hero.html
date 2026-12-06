@@ -84,6 +84,18 @@
     </div>
   </div>
 
+  <!-- Key figures -->
+  <div class="shell">
+    <dl class="figures" [attr.aria-label]="i18n.isFr() ? 'Chiffres clés' : 'Key figures'">
+      @for (f of figures; track $index) {
+        <div class="figure">
+          <dt class="fig-num">{{ counts()[$index] }}</dt>
+          <dd class="fig-label">{{ i18n.t(f.label) }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+
   <!-- Domains: infinite marquee -->
   <div class="domains" aria-label="Domaines">
     <div class="marquee">
