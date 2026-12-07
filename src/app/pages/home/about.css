@@ -1,5 +1,4 @@
 .skills {
-  background: var(--surface);
   border-top: 1px solid var(--line);
 }
 
@@ -17,45 +16,22 @@
   gap: 1.5rem 2.5rem;
   align-items: center;
   padding: 1.6rem 1.75rem;
-  border-radius: var(--radius-l);
+  border-radius: var(--radius-m);
   color: var(--paper);
-  background:
-    radial-gradient(40rem 18rem at 0% 0%, rgba(140, 40, 52, 0.55), transparent 60%),
-    linear-gradient(120deg, #3a1a22 0%, #1c1f2c 55%, #121a24 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--deep);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 3px solid #b24a57;
   overflow: hidden;
 }
 
 .spec-eng {
-  background:
-    radial-gradient(40rem 18rem at 0% 0%, rgba(78, 107, 46, 0.6), transparent 60%),
-    linear-gradient(120deg, #1f2e1d 0%, #17231d 55%, #0f1a20 100%);
-}
-
-/* soft light that sweeps across the card */
-.spec::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.06) 50%, transparent 70%);
-  transform: translateX(-100%);
-  animation: spec-sweep 7s ease-in-out infinite;
-  pointer-events: none;
-}
-
-.spec-eng::before {
-  animation-delay: 3.5s;
-}
-
-@keyframes spec-sweep {
-  0%, 55% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
+  border-left-color: var(--olive);
 }
 
 .spec-badge {
   display: inline-block;
-  padding: 0.22rem 0.65rem;
-  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-s);
   background: #8c2a36;
   color: #fff;
   font-size: 0.8rem;
@@ -159,12 +135,11 @@
   --icon-fg: #9cc9ec;
   position: relative;
   padding: 1.4rem 1.5rem 1.5rem;
-  border-radius: var(--radius-l);
+  border-radius: var(--radius-m);
   color: #fff;
-  background:
-    radial-gradient(30rem 14rem at 0% 0%, rgba(var(--tone), 0.5), transparent 65%),
-    linear-gradient(125deg, #1d1f28 0%, #141a22 60%, #10161d 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--deep);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 3px solid rgb(var(--tone));
   overflow: hidden;
   transition:
     opacity 0.7s ease-out var(--reveal-delay, 0ms),
@@ -174,13 +149,9 @@
 }
 
 .skill-card:hover {
-  border-color: rgba(255, 255, 255, 0.2);
-  box-shadow: 0 26px 46px -28px rgba(0, 0, 0, 0.7);
+  border-color: rgba(255, 255, 255, 0.28);
 }
 
-.skill-card.is-in:hover {
-  transform: translateY(-4px);
-}
 
 .tone-1 {
   --tone: 78, 107, 46;
@@ -355,9 +326,9 @@
 }
 
 .bar {
-  height: 8px;
-  border-radius: 999px;
-  background: var(--paper-2);
+  height: 4px;
+  border-radius: 0;
+  background: var(--line);
   overflow: hidden;
 }
 
@@ -365,7 +336,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--olive), var(--sea));
+  background: var(--ink);
 }
 
 .soft-title {

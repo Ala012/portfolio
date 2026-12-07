@@ -13,10 +13,7 @@ export class Hero implements OnInit, AfterViewInit, OnDestroy {
   readonly i18n = inject(LangService);
   private readonly router = inject(Router);
   readonly ui = UI.hero;
-  readonly domains = UI.domains;
   readonly profile = PROFILE;
-  readonly roleIndex = signal(0);
-  readonly tiltTransform = signal('');
   private readonly host = inject(ElementRef<HTMLElement>);
 
   /** Key figures, computed from the real content so they never go stale. */
@@ -27,19 +24,12 @@ export class Hero implements OnInit, AfterViewInit, OnDestroy {
     { value: REPOS.length, label: { fr: 'dépôts publics sur GitHub', en: 'public GitHub repos' } },
   ];
   readonly counts = signal(this.figures.map(() => 0));
-  private timer?: ReturnType<typeof setInterval>;
   private counted = false;
   private spy?: IntersectionObserver;
   private reduceMotion = false;
 
   ngOnInit(): void {
     this.reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!this.reduceMotion) {
-      this.timer = setInterval(
-        () => this.roleIndex.update((i) => (i + 1) % this.ui.roles.length),
-        2800,
-      );
-    }
   }
 
   ngAfterViewInit(): void {
@@ -76,22 +66,7 @@ export class Hero implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    clearInterval(this.timer);
     this.spy?.disconnect();
-  }
-
-  /** Light 3D tilt of the portrait following the pointer. */
-  tilt(e: PointerEvent): void {
-    if (this.reduceMotion || e.pointerType !== 'mouse') return;
-    const el = e.currentTarget as HTMLElement;
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    this.tiltTransform.set(`perspective(900px) rotateY(${(x * 10).toFixed(2)}deg) rotateX(${(-y * 10).toFixed(2)}deg)`);
-  }
-
-  resetTilt(): void {
-    this.tiltTransform.set('');
   }
 
   go(id: string, e: Event): void {
