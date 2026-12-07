@@ -1,7 +1,9 @@
 .intro {
   padding-top: calc(var(--nav-h) + 2rem);
   padding-bottom: clamp(2.5rem, 6vw, 4rem);
-  background: var(--paper);
+  background:
+    radial-gradient(50rem 26rem at 80% 10%, var(--olive-soft), transparent 70%),
+    var(--paper);
   border-bottom: 1px solid var(--line);
 }
 
