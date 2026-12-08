@@ -30,8 +30,8 @@ export const UI = {
   hero: {
     hello: { fr: 'Bonjour, je suis', en: "Hi, I'm" },
     roles: [
-      { fr: 'Développeur Full Stack', en: 'Full Stack Developer' },
-      { fr: 'Data Analyst', en: 'Data Analyst' },
+      { fr: 'Software Engineer', en: 'Software Engineer' },
+      { fr: 'Full Stack & IA', en: 'Full Stack & AI' },
       { fr: 'Deep Learning & MLOps', en: 'Deep Learning & MLOps' },
       { fr: 'Élève ingénieur en génie informatique', en: 'Computer engineering student' },
     ],
