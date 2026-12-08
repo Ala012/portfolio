@@ -21,10 +21,10 @@ export class Hero implements OnInit, AfterViewInit, OnDestroy {
 
   /** Key figures, computed from the real content so they never go stale. */
   readonly figures = [
-    { value: EXPERIENCES.length, label: { fr: 'stages en entreprise', en: 'internships' } },
-    { value: CASE_STUDIES.length, label: { fr: 'études de cas détaillées', en: 'detailed case studies' } },
-    { value: OPS_PROJECTS.length, label: { fr: 'projets DevOps & MLOps', en: 'DevOps & MLOps projects' } },
-    { value: REPOS.length, label: { fr: 'dépôts publics sur GitHub', en: 'public GitHub repos' } },
+    { value: EXPERIENCES.length, target: 'experience', label: { fr: 'stages en entreprise', en: 'internships' } },
+    { value: CASE_STUDIES.length, target: 'etudes-de-cas', label: { fr: 'études de cas détaillées', en: 'detailed case studies' } },
+    { value: OPS_PROJECTS.length, target: 'devops-mlops', label: { fr: 'projets DevOps & MLOps', en: 'DevOps & MLOps projects' } },
+    { value: REPOS.length, target: 'depots-github', label: { fr: 'dépôts publics sur GitHub', en: 'public GitHub repos' } },
   ];
   readonly counts = signal(this.figures.map(() => 0));
   private timer?: ReturnType<typeof setInterval>;

@@ -5,7 +5,7 @@
       <p>{{ i18n.t(ui.lead) }}</p>
     </header>
 
-    <h3 class="group-title">{{ i18n.t(ui.caseStudies) }}</h3>
+    <h3 class="group-title" id="etudes-de-cas">{{ i18n.t(ui.caseStudies) }}</h3>
 
     <div class="cases">
       @for (c of cases; track c.slug; let odd = $odd) {
@@ -61,7 +61,7 @@
     </div>
 
     <!-- DevOps & MLOps -->
-    <div class="ops-head">
+    <div class="ops-head" id="devops-mlops">
       <h3 class="group-title">{{ i18n.t(ui.devops) }}</h3>
       <p class="ops-lead">{{ i18n.t(ui.devopsLead) }}</p>
     </div>
@@ -94,7 +94,7 @@
       }
     </div>
 
-    <h3 class="group-title">{{ i18n.t(ui.academic) }}</h3>
+    <h3 class="group-title" id="depots-github">{{ i18n.t(ui.academic) }}</h3>
 
     <ul class="repos">
       @for (r of repos; track r.repo) {

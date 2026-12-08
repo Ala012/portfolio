@@ -566,9 +566,48 @@
   overflow: hidden;
 }
 
+.figures {
+  list-style: none;
+  padding: 0;
+}
+
 .figure {
   position: relative;
+}
+
+.fig-link {
+  position: relative;
+  display: block;
+  height: 100%;
   padding: 1.4rem 1.5rem;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.fig-link:hover,
+.fig-link:focus-visible {
+  background: var(--paper-2);
+}
+
+.fig-link:focus-visible {
+  outline-offset: -4px;
+}
+
+.fig-arrow {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  color: var(--muted);
+  opacity: 0.5;
+  transition: transform 0.2s, opacity 0.2s, color 0.2s;
+}
+
+.fig-link:hover .fig-arrow,
+.fig-link:focus-visible .fig-arrow {
+  opacity: 1;
+  color: var(--olive);
+  transform: translateY(4px);
 }
 
 .figure + .figure::before {
@@ -604,6 +643,7 @@
 }
 
 .fig-label {
+  display: block;
   margin: 0.45rem 0 0;
   color: var(--muted);
   font-size: 0.92rem;

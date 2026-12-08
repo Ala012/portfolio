@@ -86,14 +86,17 @@
 
   <!-- Key figures -->
   <div class="shell">
-    <dl class="figures" [attr.aria-label]="i18n.isFr() ? 'Chiffres clés' : 'Key figures'">
-      @for (f of figures; track $index) {
-        <div class="figure">
-          <dt class="fig-num">{{ counts()[$index] }}</dt>
-          <dd class="fig-label">{{ i18n.t(f.label) }}</dd>
-        </div>
+    <ul class="figures" [attr.aria-label]="i18n.isFr() ? 'Chiffres clés' : 'Key figures'">
+      @for (f of figures; track f.target) {
+        <li class="figure">
+          <a class="fig-link" href="/" (click)="go(f.target, $event)">
+            <span class="fig-num">{{ counts()[$index] }}</span>
+            <span class="fig-label">{{ i18n.t(f.label) }}</span>
+            <svg class="icon fig-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
+        </li>
       }
-    </dl>
+    </ul>
   </div>
 
   <!-- Domains: infinite marquee -->
