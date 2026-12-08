@@ -87,7 +87,6 @@ export const UI = {
     academic: { fr: 'Projets académiques sur GitHub', en: 'Academic projects on GitHub' },
     open: { fr: "Voir l'étude de cas", en: 'Read the case study' },
     repo: { fr: 'Voir le dépôt', en: 'View repository' },
-    privateRepo: { fr: 'Dépôt privé', en: 'Private repository' },
     screens: { fr: 'captures', en: 'screenshots' },
     zoom: { fr: 'Agrandir la capture', en: 'Enlarge screenshot' },
   },
@@ -512,9 +511,10 @@ export interface OpsProject {
   tags: string[];
   image?: string;
   caption?: T;
+  repo: string; // repository name on github.com/Ala012
 }
 
-/** DevOps / MLOps projects (repositories currently private). */
+/** DevOps / MLOps projects (public repositories on github.com/Ala012). */
 export const OPS_PROJECTS: OpsProject[] = [
   {
     name: { fr: 'Plateforme MLOps : dérive et réentraînement', en: 'MLOps platform: drift and retraining' },
@@ -522,6 +522,7 @@ export const OPS_PROJECTS: OpsProject[] = [
       fr: 'Le modèle en production se surveille seul : un test de Kolmogorov-Smirnov détecte la dérive des données, une alerte se déclenche, le modèle est réentraîné et rechargé à chaud, sans intervention humaine.',
       en: 'The production model monitors itself: a Kolmogorov-Smirnov test detects data drift, an alert fires, the model is retrained and hot-reloaded, with no human intervention.',
     },
+    repo: 'mlops-drift-platform',
     tags: ['FastAPI', 'MLflow', 'Prometheus', 'Grafana', 'Docker'],
     image: 'projects/devops/drift_grafana.jpg',
     caption: {
@@ -535,6 +536,7 @@ export const OPS_PROJECTS: OpsProject[] = [
       fr: 'Entraînement reproductible suivi par MLflow, pipeline versionné avec DVC, garde-fou qualité en CI (précision ≥ 0,93) et API de prédiction supervisée. Précision 0,956, AUC 0,994.',
       en: 'Reproducible training tracked with MLflow, DVC-versioned pipeline, CI quality gate (accuracy ≥ 0.93) and a monitored prediction API. Accuracy 0.956, AUC 0.994.',
     },
+    repo: 'mlops-pipeline',
     tags: ['scikit-learn', 'MLflow', 'DVC', 'GitHub Actions', 'Grafana'],
     image: 'projects/devops/mlops_grafana.jpg',
     caption: { fr: 'Tableau de bord « Modèle en production »', en: '“Model in production” dashboard' },
@@ -545,6 +547,7 @@ export const OPS_PROJECTS: OpsProject[] = [
       fr: 'Chaque git push lance les tests, un scan de sécurité Trivy de l’image Docker et sa publication sur GHCR. En exécution, l’API est supervisée par Prometheus et Grafana.',
       en: 'Every git push runs the tests, a Trivy security scan of the Docker image and its publication to GHCR. At runtime, the API is monitored with Prometheus and Grafana.',
     },
+    repo: 'cicd-docker-api',
     tags: ['GitHub Actions', 'Docker', 'Trivy', 'Prometheus', 'Grafana'],
     image: 'projects/devops/cicd_grafana.jpg',
     caption: { fr: 'Requêtes, erreurs et latence p50 / p95 / p99', en: 'Requests, errors and p50 / p95 / p99 latency' },
@@ -555,6 +558,7 @@ export const OPS_PROJECTS: OpsProject[] = [
       fr: 'Déploiement de l’API sur Kubernetes avec mise à l’échelle automatique (2 à 6 pods), infrastructure décrite avec Terraform et livraison GitOps : Argo CD synchronise seul le cluster sur le dépôt.',
       en: 'Deploying the API on Kubernetes with autoscaling (2 to 6 pods), infrastructure described with Terraform and GitOps delivery: Argo CD keeps the cluster in sync with the repository.',
     },
+    repo: 'kubernetes-gitops-iac',
     tags: ['Kubernetes', 'Terraform', 'Argo CD', 'Helm', 'Prometheus'],
   },
 ];

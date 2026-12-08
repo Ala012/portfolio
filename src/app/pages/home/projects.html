@@ -85,10 +85,7 @@
                 <li class="tag">{{ t }}</li>
               }
             </ul>
-            <p class="op-private">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-              {{ i18n.t(ui.privateRepo) }}
-            </p>
+            <a class="text-link op-repo" [href]="'https://github.com/Ala012/' + o.repo" target="_blank" rel="noopener noreferrer">{{ i18n.t(ui.repo) }}</a>
           </div>
         </article>
       }

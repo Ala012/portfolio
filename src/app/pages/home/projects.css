@@ -306,19 +306,10 @@
   color: #dfe7e1;
 }
 
-.op .op-private {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
+.op .op-repo {
+  align-self: flex-start;
   margin-top: auto;
   padding-top: 1.1rem;
-  font-size: 0.85rem;
-  color: #9fb0a6;
-}
-
-.op-private .icon {
-  width: 16px;
-  height: 16px;
 }
 
 .op-text {
@@ -334,7 +325,7 @@
   color: #e9efe1;
 }
 
-.op-text .op-private {
+.op-text .op-repo {
   color: #dbe5cf;
 }
 
